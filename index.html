@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MGNREGS District Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header>
+        <h1>🏘️ MGNREGS District Dashboard</h1>
+        <p class="subtitle">महात्मा गांधी राष्ट्रीय ग्रामीण रोजगार गारंटी योजना</p>
+        <div class="controls">
+            <select id="stateSelect">
+                <option value="">Select State</option>
+            </select>
+            <select id="districtSelect">
+                <option value="">Select District</option>
+            </select>
+            <select id="monthSelect"></select>
+            <button id="btnAutoDetect">📍 Auto-Detect My District</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="summary">
+            <div class="metric-card">
+                <div class="metric-icon">👷</div>
+                <div class="metric-value" id="jobsGiven">0</div>
+                <p>Jobs Provided <span class="info"
+                        title="Total number of jobs provided in this month under MGNREGA">ℹ️</span></p>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">💰</div>
+                <div class="metric-value" id="wagePaid">₹0</div>
+                <p>Wages Paid <span class="info" title="Total amount paid in wages to workers this month">ℹ️</span></p>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">🏗️</div>
+                <div class="metric-value" id="assetsCreated">0</div>
+                <p>Assets Created <span class="info"
+                        title="Number of infrastructure assets created (roads, ponds, etc.)">ℹ️</span></p>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">📅</div>
+                <div class="metric-value" id="personDays">0</div>
+                <p>Person Days <span class="info" title="Total person-days of employment generated">ℹ️</span></p>
+            </div>
+        </section>
+
+        <!-- District vs State Average Chart Section -->
+        <section id="comparative">
+            <h2>📊 District vs State Average</h2>
+            <div class="chart-container">
+                <canvas id="comparativeChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Past 6 Months Performance Chart Section -->
+        <section id="trend">
+            <h2>📈 Past 6 Months Performance</h2>
+            <div class="chart-container">
+                <canvas id="trendChart"></canvas>
+            </div>
+        </section>
+
+        <section id="explainer">
+            <h2>❓ What does this mean?</h2>
+            <div class="explainer-grid">
+                <div class="explainer-card">
+                    <h3>👷 Jobs Provided</h3>
+                    <p>This shows how many people in your district got work under MGNREGA this month. More jobs mean
+                        more people earning.</p>
+                </div>
+                <div class="explainer-card">
+                    <h3>💰 Wages Paid</h3>
+                    <p>Total money given to workers. This helps families buy food, medicine, and education for children.
+                    </p>
+                </div>
+                <div class="explainer-card">
+                    <h3>🏗️ Assets Created</h3>
+                    <p>Things built in your area like roads, ponds, wells that help the whole village.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 MGNREGS Dashboard. Designed for Accessibility and Rural India.</p>
+    </footer>
+
+    <!-- Scripts - Load in correct order at end of body -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
